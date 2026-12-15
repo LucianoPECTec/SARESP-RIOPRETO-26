@@ -1,84 +1,70 @@
-# SARESP 2026 — URE São José do Rio Preto
+# SARESP 2026 · Anos Finais · URE São José do Rio Preto
 
-Sistema estático (HTML/CSS/JS, sem build, sem CDN) de análise dos anos finais
-(6º–9º) do SARESP 2026 para planejamento de ações de 2027. Funciona em `file://`
-e em GitHub Pages.
+Painel de leitura dos resultados do SARESP 2026 dos anos finais do ensino
+fundamental nas 36 escolas da Unidade Regional de Ensino de São José do Rio
+Preto. O material foi organizado para apoiar o planejamento das ações de 2027:
+mostra onde a regional está, quais componentes pedem atenção, como cada escola
+se posiciona diante das metas Ouro e Diamante e o que ainda falta entrar na
+conta, como o resultado do ensino médio no Provão Paulista.
 
-> **Continuidade:** leia [`HANDOFF_CLAUDE.md`](HANDOFF_CLAUDE.md) — estado exato,
-> regras de dados, limitações e passo a passo para terminar/publicar.
+**Acesso:** https://lucianopectec.github.io/SARESP-RIOPRETO-26/
 
-## Duas versões (privacidade)
+## O que o painel mostra
 
-| Pasta | Conteúdo | Onde pode ir |
-|---|---|---|
-| raiz (`index.html`) | App **completo**, com busca nominal de estudantes | Só uso interno / repositório **privado** |
-| `public/` | Mesmo app, agregados por turma/escola/URE + estudantes por código anônimo, zero nomes | GitHub Pages (público) |
+- **Visão geral:** resultado parcial dos anos finais, média da URE, distância
+  para as metas e os pontos que pedem ação em 2027.
+- **Respostas:** homogeneidade das turmas, componentes mais fracos, escolas que
+  avançaram e escolas que caíram, projeção para Ouro e Diamante.
+- **Escolas:** posição de cada escola, com resultado de 2025, média de 2026,
+  metas, farol, presença e IFA, e indicação de ensino médio e de PEI.
+- **Anos e componentes:** médias por ano e por disciplina, com as combinações
+  mais críticas em destaque.
+- **Homogeneidade:** como as turmas se distribuem e que tipo de atendimento
+  cada grupo pede.
+- **Metas Ouro e Diamante:** quanto falta para cada meta e, nas escolas com
+  ensino médio, quanto o Provão Paulista precisa entregar para fechar a conta.
+- **Turmas:** microdados das 474 turmas, uma linha por turma, sem identificar
+  estudantes.
+- **Estudantes:** consulta por código, sem nome, em respeito à LGPD e ao ECA
+  Digital.
+- **Cobertura e método:** fontes dos dados, contas usadas e o que ainda está
+  pendente de lançamento.
 
-O GitHub Pages pessoal é público mesmo a partir de repositório privado — por isso
-a base nominal nunca entra em `public/`. Luciano disse que não tem importância
-ser aberto; a arquitetura foi mantida assim mesmo: aberto com agregados e código anônimo,
-completo nominal separado.
+Cada número vem acompanhado da conta que o gerou, em linguagem simples. A ideia
+é que qualquer pessoa da rede consiga abrir o painel e entender o resultado sem
+precisar de explicação ao lado.
 
-## O que o sistema responde
+## Base de dados
 
-Relatório de **apresentação** (respostas prontas, sem calculadora nem entrada de
-simulação), em estética institucional SEDUC/URE/DIAVAL: faixa do Governo do Estado,
-cabeçalho com a URE, o Dirigente Regional de Ensino (Rizomar Passos Nogueira) e o
-endereço (Rua Maximiano Mendes, 55 — Vila Santa Cruz, São José do Rio Preto/SP —
-CEP 15014-190), repetidos no rodapé com a referência à DIAVAL/SEDUC-SP. Cada seção
-abre com a resposta em uma frase e depois apresenta a evidência.
+São 15.359 registros de estudantes do 6º ao 9º ano, reunidos a partir da Sala
+do Futuro, das planilhas enviadas pelas escolas e do painel dos 9º anos. As
+metas Ouro e Diamante, o IFA e a participação vêm da tabela oficial de metas do
+ciclo. A presença escolar e o IFA por escola vêm do painel de monitoramento da
+regional. As etapas de cada escola, ensino médio e PEI, foram conferidas no
+Transparência Educação.
 
-- **Visão geral:** KPIs da URE, leitura executiva, projeção “de onde → onde estamos
-  → para onde → quanto falta” e gráficos com unidade, escala, base e leitura.
-- **Respostas:** as quatro perguntas do planejamento respondidas em blocos.
-- **Escolas:** ranking completo com farol, Δ vs. 2025, distância para as metas e
-  detalhe por escola (ano × disciplina).
-- **Anos e componentes:** matriz ano × disciplina e células mais críticas
-  (limitação da base 2025 por disciplina declarada na tela).
-- **Homogeneidade:** distribuição das turmas (homogêneas, homogêneas baixas,
-  intermediárias, heterogêneas), ação indicada por grupo e tabelas das turmas
-  homogêneas baixas e heterogêneas.
-- **Metas Ouro e Diamante:** tabela por escola (2025 oficial → média 2026 calculada
-  → metas → falta assinada) e gap do ensino médio: quanto o EM precisa atingir no
-  Provão Paulista, em cenários fixos de peso do EM (30%, 40%, 50%), com fórmula,
-  marcas de “já garantido”/“inviável só pelo EM” e ressalva de que o inventário de
-  turmas do EM não foi coletado e a base não identifica quais escolas têm EM.
-- **Cobertura e método:** fontes, lacunas, regras e limitações.
-- **Turmas — microdados:** as 474 turmas (469 com média, 5 sem nota da data extra),
-  uma linha por turma sem identificar estudantes: escola, ano, turma, estudantes,
-  média, mediana, % até 4,0, farol, homogeneidade e médias das seis disciplinas,
-  com filtros por escola/ano/farol e ordenação clicável por média. Nas duas versões.
-- **Estudantes:** consulta nominal (só versão completa) ou por código anônimo
-  (versão aberta), sem nome nem iniciais.
+O resultado apresentado é parcial. Ele cobre os anos finais. O fechamento
+depende do ensino médio, do peso de cada etapa na nota da unidade e das turmas
+que fizeram aplicação extra e ainda aguardam o lançamento das notas.
 
-O **farol** é explicado na tela onde aparece (“Como ler o farol”): classificação
-operacional de leitura rápida, não indicador oficial SEDUC — verde ≥5,1 (piso do IQ
-dos anos finais na Bonificação por Resultados), amarelo >4,0 e <5,1, vermelho ≤4,0,
-com rebaixamento de um nível quando ≥50% dos estudantes têm média individual ≤4,0.
-A média classificada é a média calculada das notas por estudante na base de 2026,
-não a NF oficial.
+## Tecnologia
 
-## Regenerar os dados
+HTML, CSS e JavaScript puros, sem framework e sem etapa de build. Funciona em
+computador, tablet e celular, e também fora do navegador, abrindo o arquivo
+`index.html`. A Capi, mascote da regional, acompanha a navegação e muda de
+acessório conforme a seção aberta.
 
-```bash
-python3 scripts/build_data.py      # fontes em ~/workspace/saresp-coleta -> data/*.json, data.js, public/data.js
-python3 scripts/build_planilha.py  # -> ~/workspace/your_files/saresp-2026-base-completa.xlsx
-```
+## Próximos passos do projeto
 
-Planilha final nominal (6º–9º, filtros, média do estudante, resumo escola×ano,
-cobertura/fontes, correções/auditoria): `saresp-2026-base-completa.xlsx`.
+1. Incorporar o resultado do ensino médio e fechar a projeção das metas.
+2. Atualizar as turmas de aplicação extra quando as notas forem lançadas.
+3. Alimentar o painel com o boletim oficial de 2026 e travar a metodologia.
+4. Receber os dados de 2027 no mesmo formato, com comparação automática entre
+   os anos e acompanhamento da progressão das turmas.
 
-## Regras de dados (resumo)
+---
 
-Precedência por turma: online (Sala do Futuro) > planilha > dashboard 9º.
-S/N e nulos fora das médias; zero verdadeiro entra — exceto Maria de Lourdes
-Murad de Camargo 8º (data extra, nota não lançada) e zero de dispensa LM.
-Farol: verde ≥5,1; amarelo >4,0 e <5,1; vermelho ≤4,0; rebaixado se ≥50% dos
-estudantes com média ≤4,0. Média 2026 é aproximação operacional, não a NF oficial.
-Detalhes e limitações: `HANDOFF_CLAUDE.md` e seção Cobertura e método do sistema.
-
-## Publicar no GitHub
-
-1. Criar repositório **privado** vazio `saresp-2026-ure-rio-preto` e liberar no app do Muse.
-2. Push desta pasta para o repo privado (app completo + dados + scripts).
-3. GitHub Pages apontando para a pasta `public/` (ou repo separado só com `public/`).
+Unidade Regional de Ensino de São José do Rio Preto
+Rua Maximiano Mendes, 55, Vila Santa Cruz, São José do Rio Preto, SP, CEP 15014-190
+Dirigente Regional de Ensino: Rizomar Passos Nogueira
+Secretaria da Educação do Estado de São Paulo · Diretoria de Avaliação, DIAVAL
