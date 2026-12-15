@@ -1,0 +1,218 @@
+:root{
+  --marinho:#0b2c4a; --marinho-2:#123a5f; --azul:#1f5fa8; --azul-claro:#e8eff7;
+  --dourado:#c19a3d; --fundo:#f4f6f8; --superficie:#ffffff; --texto:#1c2733;
+  --texto-2:#51606e; --borda:#d7dee6; --zebra:#f2f5f8;
+  --verde:#1e7a46; --verde-bg:#e2f0e7; --amarelo:#8a6d1a; --amarelo-bg:#f7eecb;
+  --vermelho:#a83232; --vermelho-bg:#f7e3e3; --cinza-bg:#e9edf1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);
+  font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.55}
+.conteudo{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+/* Cabeçalho institucional */
+.faixa-governo{background:var(--marinho);color:#fff;font-size:13px;letter-spacing:.02em}
+.faixa-governo .conteudo{padding-top:7px;padding-bottom:7px}
+.cabecalho{background:var(--superficie);border-bottom:3px solid var(--dourado)}
+.cabecalho .conteudo{padding-top:26px;padding-bottom:20px}
+.orgao{margin:0 0 4px;color:var(--azul);font-size:14px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em}
+.cabecalho h1{margin:0;color:var(--marinho);font-size:34px;font-weight:700;line-height:1.15}
+.subtitulo{margin:6px 0 0;color:var(--texto-2);font-size:17px}
+.linha-institucional{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--borda);font-size:14px;color:var(--texto-2)}
+.linha-institucional strong{color:var(--marinho)}
+.aviso{margin-top:16px;padding:10px 14px;font-size:14px;border:1px solid var(--borda);
+  border-left:4px solid var(--azul);background:var(--azul-claro)}
+.aviso-interno{border-left-color:var(--vermelho);background:#faf0f0}
+
+/* Navegação por seções */
+.navegacao{position:sticky;top:0;z-index:10;background:var(--superficie);
+  border-bottom:1px solid var(--borda)}
+.navegacao .conteudo{display:flex;flex-wrap:wrap;gap:2px;padding-top:0;padding-bottom:0}
+.navegacao button{font:inherit;font-size:15px;color:var(--marinho-2);background:none;
+  border:none;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer}
+.navegacao button:hover{background:var(--zebra)}
+.navegacao button.ativo{color:var(--marinho);font-weight:700;border-bottom-color:var(--dourado)}
+
+/* Conteúdo */
+main.conteudo{padding-top:28px;padding-bottom:44px}
+section.bloco{background:var(--superficie);border:1px solid var(--borda);
+  padding:26px 30px;margin-bottom:22px}
+h2{margin:0 0 6px;color:var(--marinho);font-size:25px;font-weight:700;line-height:1.25}
+h3{margin:26px 0 8px;color:var(--marinho-2);font-size:18px;font-weight:700}
+h3:first-child{margin-top:0}
+.intro{margin:0 0 18px;color:var(--texto-2);max-width:880px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:5px}
+small{color:var(--texto-2)}
+a{color:var(--azul)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+.kpi{border:1px solid var(--borda);border-top:3px solid var(--marinho-2);
+  background:var(--superficie);padding:14px 16px}
+.kpi .valor{color:var(--marinho);font-size:30px;font-weight:700;line-height:1.1}
+.kpi .rotulo{margin-top:4px;font-size:13px;color:var(--texto-2);
+  text-transform:uppercase;letter-spacing:.05em}
+.kpi .detalhe{margin-top:4px;font-size:13.5px;color:var(--texto-2)}
+
+/* Leitura executiva / respostas */
+.leitura{background:var(--azul-claro);border-left:4px solid var(--marinho-2);
+  padding:16px 20px;margin:18px 0}
+.leitura p:last-child{margin-bottom:0}
+.resposta{border:1px solid var(--borda);padding:20px 24px;margin-bottom:16px;background:var(--superficie)}
+.resposta .pergunta{margin:0 0 8px;color:var(--azul);font-size:14px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em}
+.resposta .conclusao{margin:0 0 10px;color:var(--marinho);font-size:19px;font-weight:700;line-height:1.35}
+.resposta p:last-child{margin-bottom:0}
+.nota{border:1px solid var(--borda);border-left:4px solid var(--dourado);
+  background:#fbf7ec;padding:12px 16px;margin:16px 0;font-size:14.5px}
+.nota p:last-child{margin-bottom:0}
+
+/* Gráficos de barras */
+.grafico{margin:14px 0 6px}
+.grafico .titulo{font-weight:700;color:var(--marinho-2);margin-bottom:10px}
+.barra-linha{display:grid;grid-template-columns:210px 1fr 56px;align-items:center;
+  gap:12px;margin-bottom:8px;font-size:14.5px}
+.barra-trilho{height:16px;background:var(--cinza-bg)}
+.barra{height:100%;background:var(--azul)}
+.barra.forte{background:var(--marinho-2)}
+.barra.fraca{background:#7ba3cc}
+.barra-valor{font-weight:700;color:var(--marinho);text-align:right}
+.grade2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px}
+
+/* Tabelas */
+.rolagem{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--superficie)}
+th{background:var(--marinho);color:#fff;text-align:left;font-weight:600;
+  padding:9px 11px;white-space:nowrap}
+td{padding:8px 11px;border-bottom:1px solid var(--borda);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+td.n,th.n{text-align:center}
+td.pos{color:var(--verde);font-weight:600}
+td.neg{color:var(--vermelho);font-weight:600}
+tr.destaque td{background:var(--azul-claro);font-weight:600}
+
+/* Farol */
+.farol{display:inline-flex;align-items:center;gap:7px;padding:2px 10px;
+  border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.farol::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.f-verde{background:var(--verde-bg);color:var(--verde)}
+.f-amarelo{background:var(--amarelo-bg);color:var(--amarelo)}
+.f-vermelho{background:var(--vermelho-bg);color:var(--vermelho)}
+.f-sem{background:var(--cinza-bg);color:var(--texto-2)}
+
+/* Matriz ano × disciplina */
+td.celula{text-align:center;font-weight:600;color:var(--marinho)}
+td.c-baixa{background:#f3dede} td.c-media-baixa{background:#f7eecb}
+td.c-media{background:#dbe7f4} td.c-alta{background:#d7ecdd}
+
+/* Cobertura */
+td.cob-faltante{background:#f3dede}
+td.cob-online{background:#e2f0e7}
+
+/* Filtros da consulta de estudantes */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.filtros label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;
+  font-weight:600;color:var(--marinho-2)}
+input,select{font:inherit;font-size:15px;padding:8px 10px;color:var(--texto);
+  background:var(--superficie);border:1px solid #aebccb;border-radius:2px}
+input:focus,select:focus{outline:2px solid var(--azul);outline-offset:1px}
+.contagem{color:var(--texto-2);font-size:14px}
+
+/* Rodapé */
+.rodape{background:var(--marinho);color:#dbe4ee;font-size:14px}
+.rodape .conteudo{padding-top:24px;padding-bottom:28px}
+.rodape p{margin:0 0 6px}
+.rodape strong{color:#fff}
+.rodape-nota{color:#a9bccd;max-width:920px}
+
+@media (max-width:720px){
+  .cabecalho h1{font-size:27px}
+  section.bloco{padding:20px 18px}
+  .barra-linha{grid-template-columns:130px 1fr 48px}
+  .navegacao{position:static}
+}
+
+/* Microdados por turma: tabela larga e compacta */
+table.turmas{font-size:13.5px}
+table.turmas th,table.turmas td{padding:7px 8px}
+table.turmas td.disc{font-variant-numeric:tabular-nums;color:var(--marinho-2)}
+th button.ordenar{font:inherit;font-weight:600;color:#fff;background:none;border:none;
+  padding:0;cursor:pointer;white-space:nowrap}
+th button.ordenar:hover{text-decoration:underline}
+th button.ordenar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.legenda-disc{font-size:13.5px;color:var(--texto-2);margin:0 0 4px}
+@media print{
+  body{background:#fff}
+  .navegacao,.aviso,.filtros{display:none}
+  section.bloco{border:none;padding:0 0 18px}
+  .rodape{background:#fff;color:var(--texto-2);border-top:2px solid var(--marinho)}
+  .rodape strong{color:var(--marinho)} .rodape-nota{color:var(--texto-2)}
+}
+
+/* Abertura-resposta, caixa do farol e legendas de gráfico */
+.abertura{background:var(--azul-claro);border-left:4px solid var(--marinho-2);
+  padding:14px 18px;margin:0 0 18px;font-size:16.5px}
+.abertura p{margin:0}
+.caixa-farol{border:1px solid var(--borda);background:var(--zebra);
+  padding:14px 18px;margin:16px 0;font-size:14.5px}
+.caixa-farol h3{margin:0 0 8px;font-size:16px}
+.caixa-farol p{margin:0 0 8px}
+.caixa-farol p:last-child{margin-bottom:0}
+.grafico .legenda{font-size:13px;color:var(--texto-2);margin:-4px 0 10px}
+.grafico .escala{display:grid;grid-template-columns:210px 1fr 56px;gap:12px;
+  font-size:12px;color:var(--texto-2);margin-top:2px}
+.grafico .escala .eixo{display:flex;justify-content:space-between}
+.grafico .leitura-grafico{font-size:14.5px;margin:10px 0 0}
+td.inviavel{color:var(--vermelho);font-weight:600}
+td.garantido{color:var(--verde);font-weight:600}
+.formula{background:var(--zebra);border:1px solid var(--borda);padding:10px 14px;
+  margin:12px 0;font-size:15px;text-align:center;color:var(--marinho)}
+@media (max-width:720px){.grafico .escala{grid-template-columns:130px 1fr 48px}}
+
+/* Passe executivo: manchete, conclusões, recomendações, método e implicação */
+.abertura{font-size:17px;line-height:1.5}
+.abertura .manchete{color:var(--marinho);font-size:21px;font-weight:700;line-height:1.3}
+.conclusoes,.recomendacoes{border:1px solid var(--borda);padding:18px 24px;margin:16px 0}
+.conclusoes{background:var(--superficie);border-top:3px solid var(--marinho-2)}
+.recomendacoes{background:#fbf7ec;border-top:3px solid var(--dourado)}
+.conclusoes h3,.recomendacoes h3{margin:0 0 10px}
+.conclusoes ol,.recomendacoes ol{margin:0;padding-left:22px}
+.conclusoes li,.recomendacoes li{margin-bottom:8px}
+.conclusoes li:last-child,.recomendacoes li:last-child{margin-bottom:0}
+.como-calculado{border:1px solid var(--borda);border-left:4px solid var(--azul);
+  background:#f7fafc;padding:14px 20px;margin:16px 0;font-size:14.5px}
+.como-calculado h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+.como-calculado ul,.como-calculado ol{margin:0;padding-left:20px}
+.como-calculado li{margin-bottom:6px}
+.como-calculado li:last-child{margin-bottom:0}
+.implicacao{border-top:2px solid var(--dourado);background:var(--zebra);
+  padding:14px 18px;margin:22px 0 0;font-size:15.5px}
+.implicacao strong{color:var(--marinho)}
+.nota-metodo{font-size:13.5px;color:var(--texto-2);border-top:1px solid var(--borda);
+  padding-top:10px;margin:18px 0 0}
+th.meta-ouro{background:#7a5c14}
+th.meta-diamante{background:#274b73}
+h2{border-bottom:2px solid var(--dourado);padding-bottom:8px;margin-bottom:12px}
+.rolagem{max-height:72vh;overflow:auto}
+.rolagem thead th{position:sticky;top:0;z-index:2}
+.navegacao button.imprimir{margin-left:auto;color:var(--azul);font-weight:600}
+@media print{
+  @page{margin:14mm}
+  .navegacao,.aviso,.filtros,.imprimir{display:none}
+  .cabecalho .conteudo{padding-top:10px;padding-bottom:10px}
+  main.conteudo{padding-top:12px}
+  section.bloco{border:none;padding:0;page-break-inside:auto}
+  .resposta,.kpi,.conclusoes,.recomendacoes,.como-calculado,.caixa-farol{page-break-inside:avoid}
+  .rolagem{max-height:none;overflow:visible}
+  .rolagem thead th{position:static}
+  thead{display:table-header-group}
+  tr{page-break-inside:avoid}
+  table{font-size:12.5px}
+  a{color:inherit;text-decoration:none}
+}
